@@ -78,12 +78,12 @@ nav {
 
 .nav-links {
     display: flex;
-    gap: 30px;
+    gap: 25px;
     align-items: center;
 }
 
 .nav-links a {
-    font-size: 13px;
+    font-size: 12px;
     color: var(--muted);
     transition: .3s;
 }
@@ -354,8 +354,6 @@ section {
     font-size: 13px;
 }
 
-/* INTERESTS */
-
 .interests {
     display: flex;
     flex-wrap: wrap;
@@ -428,6 +426,151 @@ section {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.8;
+}
+
+/* MIDTERM ACTIVITIES */
+
+.midterms {
+    background: var(--cream);
+}
+
+.midterm-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.midterm-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    overflow: hidden;
+    transition: .35s;
+}
+
+.midterm-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px #00000009;
+}
+
+.midterm-info {
+    padding: 28px;
+}
+
+.midterm-number {
+    color: var(--sage-dark);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.project-icon {
+    width: 52px;
+    height: 52px;
+    background: #f5e9eb;
+    color: var(--pink-dark);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin: 20px 0 15px;
+}
+
+.midterm-card:nth-child(even) .project-icon {
+    background: #e9efe5;
+    color: var(--sage-dark);
+}
+
+.midterm-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.midterm-info p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    min-height: 70px;
+}
+
+.code-toggle {
+    display: inline-block;
+    margin-top: 20px;
+    background: #f4e8e9;
+    color: var(--pink-dark);
+    border: none;
+    border-radius: 25px;
+    padding: 12px 18px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.code-toggle:hover {
+    background: #e9d5da;
+}
+
+.code-container {
+    display: none;
+    background: #252525;
+    border-top: 1px solid #444;
+}
+
+.code-container.active {
+    display: block;
+}
+
+.code-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    background: #303030;
+    color: #e9bfc8;
+    font-size: 11px;
+}
+
+.copy-code {
+    background: #e9bfc8;
+    color: #494944;
+    border: none;
+    border-radius: 15px;
+    padding: 8px 13px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.copy-code:hover {
+    background: #fff;
+}
+
+.code-content {
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 450px;
+    padding: 20px;
+}
+
+.code-content pre {
+    margin: 0;
+    color: #e5e5e5;
+    font-family: Consolas, monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: pre;
+    tab-size: 4;
+}
+
+.code-content code {
+    font-family: inherit;
 }
 
 /* CAREER GOALS */
@@ -639,12 +782,17 @@ footer span {
         gap: 35px;
     }
 
-    .skills-grid {
+    .skills-grid,
+    .midterm-grid {
         grid-template-columns: 1fr;
     }
 
     .career-art {
         height: 250px;
+    }
+
+    .midterm-info p {
+        min-height: auto;
     }
 }
 
@@ -677,6 +825,7 @@ footer span {
             <a href="#home">Home</a>
             <a href="#about">About</a>
             <a href="#skills">Skills</a>
+            <a href="#midterms">Midterm Tasks</a>
             <a href="#career">My Goals</a>
             <a href="#projects">Projects</a>
             <a href="#contact">Connect</a>
@@ -706,7 +855,7 @@ footer span {
 
             <div class="hero-buttons">
                 <a href="#about" class="btn btn-primary">Get to know me ↗</a>
-                <a href="#projects" class="btn btn-outline">Explore my work</a>
+                <a href="#midterms" class="btn btn-outline">Explore my work</a>
             </div>
         </div>
 
@@ -829,6 +978,27 @@ footer span {
     </div>
 </section>
 
+<!-- MIDTERM ACTIVITIES -->
+
+<section class="midterms" id="midterms">
+    <div class="container">
+
+        <div class="reveal">
+            <div class="section-label">03 / Academic works</div>
+            <h2 class="section-title">
+                My midterm <span class="accent">activities.</span>
+            </h2>
+            <p class="section-description">
+                A collection of my Java programming activities,
+                showcasing what I've learned and developed.
+            </p>
+        </div>
+
+        <div class="midterm-grid" id="midtermGrid"></div>
+
+    </div>
+</section>
+
 <!-- CAREER GOALS -->
 
 <section class="career" id="career">
@@ -837,7 +1007,7 @@ footer span {
         <div class="career-art reveal">✈️</div>
 
         <div class="career-text reveal">
-            <div class="section-label">03 / Looking ahead</div>
+            <div class="section-label">04 / Looking ahead</div>
             <h2 class="section-title">Dreaming beyond <span class="accent">borders.</span></h2>
 
             <p>
@@ -873,7 +1043,7 @@ footer span {
     <div class="container">
 
         <div class="reveal">
-            <div class="section-label">04 / My work</div>
+            <div class="section-label">05 / My work</div>
             <h2 class="section-title">Little things I've <span class="accent">created.</span></h2>
             <p class="section-description">
                 A place for my creative projects, designs,
@@ -901,7 +1071,7 @@ footer span {
     <div class="container">
         <div class="contact-box reveal">
 
-            <div class="section-label">05 / Let's connect</div>
+            <div class="section-label">06 / Let's connect</div>
             <h2 class="section-title">Every journey starts <span class="accent">somewhere.</span></h2>
 
             <p class="section-description">
@@ -929,6 +1099,8 @@ footer span {
     © 2026 · All rights reserved.
 </footer>
 
+<!-- JAVASCRIPT -->
+
 <script>
 
 // MOBILE NAVIGATION
@@ -938,7 +1110,8 @@ const navLinks = document.getElementById('navLinks');
 
 menuBtn.addEventListener('click', () => {
     navLinks.classList.toggle('active');
-    menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+    menuBtn.textContent =
+        navLinks.classList.contains('active') ? '✕' : '☰';
 });
 
 document.querySelectorAll('.nav-links a').forEach(link => {
@@ -963,6 +1136,421 @@ const observer = new IntersectionObserver((entries) => {
 
 document.querySelectorAll('.reveal').forEach(element => {
     observer.observe(element);
+});
+
+// MIDTERM JAVA PROGRAMS
+
+const projects = [
+
+{
+    number: "TASK 01",
+    title: "Matrix",
+    icon: "▦",
+    description: "A 3×3 matrix program that calculates row sums, column sums, and diagonal sums.",
+    filename: "MatrixSums.java",
+
+    code: String.raw`import java.util.Scanner;
+
+public class MatrixSums {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        final int ROWS = 3;
+        final int COLS = 3;
+        int[][] matrix = new int[ROWS][COLS];
+        char tryAgain;
+
+        do {
+            System.out.println("Input 9 elements:");
+            for (int i = 0; i < ROWS; i++) {
+                for (int j = 0; j < COLS; j++) {
+                    matrix[i][j] = scanner.nextInt();
+                }
+            }
+
+            int[] rowSums = new int[ROWS];
+            int[] colSums = new int[COLS];
+            int diagSum1 = 0;
+            int diagSum2 = 0;
+
+            for (int i = 0; i < ROWS; i++) {
+                for (int j = 0; j < COLS; j++) {
+                    rowSums[i] += matrix[i][j];
+                    colSums[j] += matrix[i][j];
+                    if (i == j) {
+                        diagSum1 += matrix[i][j];
+                    }
+                    if (i + j == ROWS - 1) {
+                        diagSum2 += matrix[i][j];
+                    }
+                }
+            }
+
+            System.out.printf("%n%-16s%-6s%-6s%-6s%s%n%n", "", "", "", "", "Row Sum");
+            for (int i = 0; i < ROWS; i++) {
+                System.out.printf("%-16s", "");
+                for (int j = 0; j < COLS; j++) {
+                    System.out.printf("%-6d", matrix[i][j]);
+                }
+                System.out.printf("%d%n", rowSums[i]);
+            }
+
+            System.out.printf("%n%-16s", "Column sum:");
+            for (int j = 0; j < COLS; j++) {
+                System.out.printf("%-6d", colSums[j]);
+            }
+            System.out.printf("%n%-16s%d%n", "Diagonal sum 1:", diagSum1);
+            System.out.printf("%-16s%d%n", "Diagonal Sum 2:", diagSum2);
+
+            System.out.print("Do you want to try another input? (y/n): ");
+            tryAgain = scanner.next().charAt(0);
+        } while (tryAgain == 'y' || tryAgain == 'Y');
+
+        System.out.println("Program ended.");
+        scanner.close();
+    }
+}`
+},
+
+{
+    number: "TASK 02",
+    title: "Grade Management 3D",
+    icon: "▤",
+    description: "Uses a three-dimensional array to manage student grades across sections and subjects.",
+    filename: "GradeManagement3D.java",
+
+    code: String.raw`import java.util.Scanner;
+
+public class GradeManagement3D {
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        final int SECTIONS = 2;
+        final int STUDENTS = 3;
+        final int SUBJECTS = 3;
+        String[] subjectNames = {"Java", "Database", "Networking"};
+
+        double[][][] grades = new double[SECTIONS][STUDENTS][SUBJECTS];
+
+        for (int sec = 0; sec < SECTIONS; sec++) {
+            System.out.println("SECTION " + (sec + 1));
+            System.out.println("-----------------------");
+
+            double sectionTotal = 0.0;
+            int sectionGradeCount = 0;
+
+            for (int stu = 0; stu < STUDENTS; stu++) {
+                System.out.println("Student " + (stu + 1));
+                double studentTotal = 0.0;
+
+                for (int sub = 0; sub < SUBJECTS; sub++) {
+                    System.out.print(subjectNames[sub] + ": ");
+                    grades[sec][stu][sub] = scanner.nextDouble();
+                    studentTotal += grades[sec][stu][sub];
+                    sectionTotal += grades[sec][stu][sub];
+                    sectionGradeCount++;
+                }
+
+                double studentAverage = studentTotal / SUBJECTS;
+                System.out.printf("Student Average: %.2f%n", studentAverage);
+
+                if (stu < STUDENTS - 1) {
+                    System.out.println();
+                }
+            }
+
+            double sectionAverage = sectionTotal / sectionGradeCount;
+            System.out.printf("Section Average: %.2f%n%n", sectionAverage);
+        }
+
+        scanner.close();
+    }
+}`
+},
+
+{
+    number: "TASK 03",
+    title: "Student Grade Management",
+    icon: "✎",
+    description: "Records student details, calculates grade averages, and determines grade equivalents and remarks.",
+    filename: "StudentGradeMan.java",
+
+    code: String.raw`import java.util.Scanner;
+
+public class StudentGradeMan {
+
+    public static void studInfo(String studentNumber, String studentName, String course, String yearLevel) {
+        System.out.println("----------------------------------------");
+        System.out.println("Student Details: " + studentNumber + " " + course + " " + yearLevel);
+        System.out.println("Full Name:" + studentName);
+        System.out.println("----------------------------------------");
+    }
+
+    public static String getEquiv(double average, char choice) {
+        char mode = Character.toUpperCase(choice);
+        String result = "";
+
+        switch (mode) {
+            case 'L':
+                if (average >= 90 && average <= 100) {
+                    result = "A";
+                } else if (average >= 83 && average < 90) {
+                    result = "B";
+                } else if (average >= 75 && average < 83) {
+                    result = "C";
+                } else if (average >= 60 && average < 75) {
+                    result = "D";
+                } else {
+                    result = "F";
+                }
+                break;
+
+            case 'N':
+                if (average >= 96 && average <= 100) {
+                    result = "4.00";
+                } else if (average >= 90 && average < 96) {
+                    result = "3.50";
+                } else if (average >= 84 && average < 90) {
+                    result = "3.00";
+                } else if (average >= 77 && average < 84) {
+                    result = "2.50";
+                } else if (average >= 70 && average < 77) {
+                    result = "2.00";
+                } else {
+                    result = "1.00";
+                }
+                break;
+
+            default:
+                result = "Invalid";
+                break;
+        }
+
+        return result;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("----------------------------------------");
+        System.out.println("Sample Output:");
+        System.out.println("----------------------------------------");
+        System.out.print("Student Number      :");
+        String studentNumber = scanner.nextLine();
+        System.out.print("Student Name        :");
+        String studentName = scanner.nextLine();
+        System.out.print("Course              :");
+        String course = scanner.nextLine();
+        System.out.print("Year Level          :");
+        String yearLevel = scanner.nextLine();
+        System.out.println("----------------------------------------");
+
+        System.out.println("Enter Grades:");
+        double sum = 0;
+        for (int i = 1; i <= 3; i++) {
+            System.out.printf("Grade %-14d: ", i);
+            sum += scanner.nextDouble();
+        }
+        double average = sum / 3.0;
+        System.out.println("----------------------------------------");
+
+        System.out.print("Display Letter Grade or Numeric Grade[L|N]?");
+        char choice = scanner.next().charAt(0);
+        System.out.println();
+
+        studInfo(studentNumber, studentName, course, yearLevel);
+        String equiv = getEquiv(average, choice);
+
+        System.out.printf("Average is          : %.2f%n", average);
+        if (Character.toUpperCase(choice) == 'L') {
+            System.out.println("Letter Grade is     : " + equiv);
+        } else if (Character.toUpperCase(choice) == 'N') {
+            System.out.println("Numeric Grade is    : " + equiv);
+        } else {
+            System.out.println("Grade Equivalent    : " + equiv);
+        }
+
+        String remarks = (average >= 75) ? "Passed" : "Failed";
+        System.out.println("Remarks             : " + remarks);
+        System.out.println("----------------------------------------");
+
+        scanner.close();
+    }
+}`
+},
+
+{
+    number: "TASK 04",
+    title: "Recursion",
+    icon: "ƒ",
+    description: "Uses a recursive method to calculate the sum of numbers within a validated two-digit range.",
+    filename: "RangeSumRecursion.java",
+
+    code: String.raw`import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class RangeSumRecursion {
+
+    public static int addRangeOfNumbers(int start, int end) {
+        if (start > end) {
+            return 0;
+        }
+        return start + addRangeOfNumbers(start + 1, end);
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+
+        try {
+            System.out.print("Enter Start Number : ");
+            int start = scanner.nextInt();
+
+            System.out.print("Enter Ending Number: ");
+            int end = scanner.nextInt();
+
+            if (start < 10 || start > 99 || end < 10 || end > 99) {
+                throw new IllegalArgumentException("Only 2 digits numbers are allowed!!!");
+            }
+
+            int sum = addRangeOfNumbers(start, end);
+            System.out.println("The sum of the numbers between " + start + " and " + end + " is: " + sum);
+        } catch (InputMismatchException e) {
+            System.out.println("Invalid input! Please enter valid integer numbers.");
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        } finally {
+            scanner.close();
+        }
+    }
+}`
+}
+
+];
+
+// GENERATE PROJECT CARDS
+
+const midtermGrid = document.getElementById('midtermGrid');
+
+projects.forEach((project) => {
+
+    const card = document.createElement('article');
+    card.className = 'midterm-card reveal';
+
+    const info = document.createElement('div');
+    info.className = 'midterm-info';
+
+    const number = document.createElement('span');
+    number.className = 'midterm-number';
+    number.textContent = project.number;
+
+    const icon = document.createElement('div');
+    icon.className = 'project-icon';
+    icon.textContent = project.icon;
+
+    const title = document.createElement('h3');
+    title.textContent = project.title;
+
+    const description = document.createElement('p');
+    description.textContent = project.description;
+
+    const toggle = document.createElement('button');
+    toggle.className = 'code-toggle';
+    toggle.textContent = 'View Java Code ↗';
+    toggle.type = 'button';
+
+    info.append(number, icon, title, description, toggle);
+
+    // CODE VIEWER
+
+    const codeContainer = document.createElement('div');
+    codeContainer.className = 'code-container';
+
+    const header = document.createElement('div');
+    header.className = 'code-header';
+
+    const filename = document.createElement('span');
+    filename.textContent = project.filename;
+
+    const copyButton = document.createElement('button');
+    copyButton.className = 'copy-code';
+    copyButton.textContent = 'Copy Code';
+    copyButton.type = 'button';
+
+    const codeContent = document.createElement('div');
+    codeContent.className = 'code-content';
+
+    const pre = document.createElement('pre');
+    const code = document.createElement('code');
+
+    // Preserve original Java code.
+
+    code.textContent = project.code;
+
+    pre.appendChild(code);
+    codeContent.appendChild(pre);
+
+    header.append(filename, copyButton);
+    codeContainer.append(header, codeContent);
+
+    // SHOW OR HIDE CODE
+
+    toggle.addEventListener('click', () => {
+
+        const isOpen = codeContainer.classList.toggle('active');
+
+        toggle.textContent = isOpen
+            ? 'Hide Java Code ↑'
+            : 'View Java Code ↗';
+
+    });
+
+    // COPY JAVA CODE
+
+    copyButton.addEventListener('click', async () => {
+
+        try {
+
+            await navigator.clipboard.writeText(project.code);
+
+            copyButton.textContent = 'Copied ✓';
+
+            setTimeout(() => {
+                copyButton.textContent = 'Copy Code';
+            }, 2000);
+
+        } catch (error) {
+
+            // Fallback for browsers where clipboard access
+            // is unavailable.
+
+            const textarea = document.createElement('textarea');
+            textarea.value = project.code;
+
+            document.body.appendChild(textarea);
+            textarea.select();
+
+            try {
+                document.execCommand('copy');
+                copyButton.textContent = 'Copied ✓';
+            } catch (copyError) {
+                copyButton.textContent = 'Copy unavailable';
+            }
+
+            textarea.remove();
+
+            setTimeout(() => {
+                copyButton.textContent = 'Copy Code';
+            }, 2000);
+        }
+
+    });
+
+    card.append(info, codeContainer);
+    midtermGrid.appendChild(card);
+
+    // APPLY SCROLL ANIMATION
+
+    observer.observe(card);
+
 });
 
 </script>
