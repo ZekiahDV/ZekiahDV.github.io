@@ -1,0 +1,971 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zekiah | Personal Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --cream: #faf8f3;
+    --white: #fffefa;
+    --pink: #e9bfc8;
+    --pink-dark: #bd8294;
+    --sage: #a9bca6;
+    --sage-dark: #6e896e;
+    --text: #494944;
+    --muted: #898780;
+    --border: #eae6de;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+/* NAVIGATION */
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background: rgba(250,248,243,0.88);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(234,230,222,0.7);
+}
+
+.nav-inner {
+    max-width: 1150px;
+    margin: auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    color: var(--pink-dark);
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+}
+
+.nav-links a {
+    font-size: 13px;
+    color: var(--muted);
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: var(--pink-dark);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+/* GENERAL */
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 30px;
+}
+
+section {
+    padding: 110px 0;
+}
+
+.section-label {
+    color: var(--sage-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(35px, 5vw, 48px);
+    font-weight: 500;
+    margin-bottom: 18px;
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 1.8;
+    max-width: 540px;
+    font-size: 14px;
+}
+
+.accent {
+    color: var(--pink-dark);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding-top: 100px;
+    overflow: hidden;
+}
+
+.hero-content {
+    max-width: 1100px;
+    width: 100%;
+    margin: auto;
+    padding: 60px 30px;
+    display: grid;
+    grid-template-columns: 1.3fr .7fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.hello {
+    display: inline-block;
+    background: #f4e8e9;
+    color: var(--pink-dark);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 25px;
+    animation: fadeUp .8s both;
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 76px);
+    font-weight: 500;
+    line-height: 1.12;
+    margin-bottom: 20px;
+    animation: fadeUp .8s .1s both;
+}
+
+.hero h1 span {
+    color: var(--pink-dark);
+    font-style: italic;
+}
+
+.hero-description {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 15px;
+    max-width: 470px;
+    animation: fadeUp .8s .2s both;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    animation: fadeUp .8s .3s both;
+}
+
+.btn {
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .3s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--pink-dark);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #a86d80;
+    transform: translateY(-3px);
+}
+
+.btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--sage);
+    background: #eef1e9;
+}
+
+.hero-art {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeUp 1s .3s both;
+}
+
+.art-circle {
+    width: min(340px, 75vw);
+    aspect-ratio: 1;
+    background: #f0e2e2;
+    border-radius: 48% 52% 60% 40%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: float 6s ease-in-out infinite;
+}
+
+.art-inner {
+    width: 75%;
+    height: 75%;
+    background: #e2e9dd;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 100px;
+}
+
+.floating-note {
+    position: absolute;
+    background: var(--white);
+    padding: 15px 20px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px #0000000b;
+    font-size: 13px;
+    color: var(--sage-dark);
+}
+
+.note-one {
+    top: 15%;
+    right: -10px;
+}
+
+.note-two {
+    bottom: 15%;
+    left: -15px;
+    color: var(--pink-dark);
+}
+
+/* ABOUT */
+
+.about {
+    background: var(--white);
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-card {
+    background: #f4eee9;
+    padding: 40px;
+    border-radius: 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-card::after {
+    content: '✿';
+    position: absolute;
+    right: 20px;
+    bottom: -35px;
+    font-size: 150px;
+    color: #e9cbd0;
+    opacity: .5;
+}
+
+.about-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 500;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+    position: relative;
+    z-index: 1;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.detail {
+    background: var(--cream);
+    padding: 18px;
+    border-radius: 14px;
+}
+
+.detail span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 7px;
+}
+
+.detail strong {
+    font-size: 13px;
+}
+
+/* INTERESTS */
+
+.interests {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.interest {
+    background: #f2eee8;
+    border-radius: 30px;
+    padding: 12px 17px;
+    font-size: 12px;
+    transition: .3s;
+}
+
+.interest:hover {
+    background: #e9d5da;
+    transform: translateY(-3px);
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.skill-card {
+    background: var(--white);
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    transition: .35s;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px #00000008;
+    border-color: var(--pink);
+}
+
+.skill-icon {
+    width: 52px;
+    height: 52px;
+    background: #f5e9eb;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.skill-card:nth-child(2) .skill-icon {
+    background: #e9efe5;
+}
+
+.skill-card:nth-child(3) .skill-icon {
+    background: #f3eee5;
+}
+
+.skill-card h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* CAREER GOALS */
+
+.career {
+    background: #eef1e9;
+}
+
+.career-content {
+    display: grid;
+    grid-template-columns: .7fr 1.3fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.career-art {
+    background: #dce6d7;
+    height: 330px;
+    border-radius: 48% 52% 42% 58%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 105px;
+    animation: float 7s ease-in-out infinite;
+}
+
+.career-text p {
+    color: #777e72;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 25px;
+}
+
+.career-tags {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.career-tags span {
+    background: #fffefa;
+    color: var(--sage-dark);
+    padding: 10px 15px;
+    font-size: 11px;
+    border-radius: 20px;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: var(--white);
+}
+
+.project-placeholder {
+    margin-top: 35px;
+    background: #f7f3ed;
+    border: 1px dashed #d9d0c6;
+    border-radius: 22px;
+    padding: 55px 25px;
+    text-align: center;
+}
+
+.project-placeholder .icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.project-placeholder h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+    margin-bottom: 12px;
+}
+
+.project-placeholder p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+/* CONTACT */
+
+.contact {
+    text-align: center;
+}
+
+.contact-box {
+    background: #f3e8e9;
+    border-radius: 28px;
+    padding: 65px 25px;
+}
+
+.contact-box .section-description {
+    margin: auto;
+}
+
+.contact-box .btn {
+    margin-top: 25px;
+}
+
+/* FOOTER */
+
+footer {
+    padding: 30px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+footer span {
+    color: var(--pink-dark);
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+    50% {
+        transform: translateY(-15px) rotate(2deg);
+    }
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+    .nav-inner {
+        padding: 17px 22px;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--white);
+        padding: 25px;
+        flex-direction: column;
+        gap: 23px;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 55px;
+    }
+
+    .hero-description {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .hero-art {
+        grid-row: 2;
+    }
+
+    .note-one {
+        right: 0;
+    }
+
+    .note-two {
+        left: 0;
+    }
+
+    section {
+        padding: 80px 0;
+    }
+
+    .about-grid,
+    .career-content {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-art {
+        height: 250px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+    <div class="nav-inner">
+        <a href="#home" class="logo">Z.</a>
+
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation">☰</button>
+
+        <div class="nav-links" id="navLinks">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#career">My Goals</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Connect</a>
+        </div>
+    </div>
+</nav>
+
+<!-- HERO -->
+
+<header class="hero" id="home">
+    <div class="hero-content">
+
+        <div>
+            <div class="hello">✿ A little introduction</div>
+
+            <h1>
+                Hello, I'm<br>
+                <span>Zekiah.</span>
+            </h1>
+
+            <p class="hero-description">
+                A college student with a love for music, table tennis,
+                creativity, and discovering new things.
+                Always learning, growing, and looking forward to
+                wherever life takes me. ✨
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#about" class="btn btn-primary">Get to know me ↗</a>
+                <a href="#projects" class="btn btn-outline">Explore my work</a>
+            </div>
+        </div>
+
+        <div class="hero-art">
+            <div class="art-circle">
+                <div class="art-inner">🌷</div>
+            </div>
+            <div class="floating-note note-one">✈️ Dream big</div>
+            <div class="floating-note note-two">♡ Keep growing</div>
+        </div>
+
+    </div>
+</header>
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+    <div class="container about-grid">
+
+        <div class="reveal">
+            <div class="section-label">01 / About me</div>
+            <h2 class="section-title">A little about <span class="accent">Z.</span></h2>
+
+            <p class="section-description">
+                I'm Zekiah Anne C. De Velez, but you can call me Z!
+                I'm a college student who enjoys expressing creativity,
+                exploring new interests, and making meaningful experiences.
+            </p>
+
+            <p class="section-description" style="margin-top:15px;">
+                I believe that every experience is an opportunity to learn
+                something new. Whether it's through academics, hobbies,
+                or meeting different people, I'm always looking for ways
+                to grow and improve.
+            </p>
+
+            <div class="interests">
+                <span class="interest">🏓 Table Tennis</span>
+                <span class="interest">🎵 Music</span>
+                <span class="interest">🎨 Creativity</span>
+                <span class="interest">✈️ Travel</span>
+                <span class="interest">🌱 Learning</span>
+            </div>
+        </div>
+
+        <div class="about-card reveal">
+            <h3>Little things about me ♡</h3>
+            <p>
+                A creative mind, a curious heart, and a dream
+                of exploring the world. I enjoy finding beauty
+                in simple things and making every opportunity count.
+            </p>
+
+            <div class="about-details">
+                <div class="detail">
+                    <span>Name</span>
+                    <strong>Zekiah Anne</strong>
+                </div>
+                <div class="detail">
+                    <span>Nickname</span>
+                    <strong>Z</strong>
+                </div>
+                <div class="detail">
+                    <span>Personality</span>
+                    <strong>Creative & Curious</strong>
+                </div>
+                <div class="detail">
+                    <span>Dream</span>
+                    <strong>Explore the world</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+    <div class="container">
+
+        <div class="reveal">
+            <div class="section-label">02 / What I can do</div>
+            <h2 class="section-title">My creative <span class="accent">side.</span></h2>
+            <p class="section-description">
+                A collection of skills I'm developing and things I enjoy creating.
+            </p>
+        </div>
+
+        <div class="skills-grid">
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">🎨</div>
+                <h3>Canva Design</h3>
+                <p>
+                    Creating visually appealing designs,
+                    presentations, and digital layouts.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">📖</div>
+                <h3>Digital Content</h3>
+                <p>
+                    Designing e-books and organizing information
+                    into clear and engaging visual content.
+                </p>
+            </div>
+
+            <div class="skill-card reveal">
+                <div class="skill-icon">✨</div>
+                <h3>Creative Thinking</h3>
+                <p>
+                    Exploring ideas, experimenting with layouts,
+                    and finding creative ways to communicate.
+                </p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- CAREER GOALS -->
+
+<section class="career" id="career">
+    <div class="container career-content">
+
+        <div class="career-art reveal">✈️</div>
+
+        <div class="career-text reveal">
+            <div class="section-label">03 / Looking ahead</div>
+            <h2 class="section-title">Dreaming beyond <span class="accent">borders.</span></h2>
+
+            <p>
+                One of my biggest dreams is to pursue an international
+                career in aviation and hospitality, particularly as
+                a flight attendant.
+                <br><br>
+                I want to combine my passion for helping people,
+                adapting to different cultures, and staying calm
+                in challenging situations to create safe and
+                memorable travel experiences.
+                <br><br>
+                For me, it's more than just traveling.
+                It's about connecting with people, discovering
+                different cultures, and making a positive difference
+                wherever I go.
+            </p>
+
+            <div class="career-tags">
+                <span>✈️ Aviation</span>
+                <span>🌍 Cultural Adaptability</span>
+                <span>♡ Hospitality</span>
+                <span>🤝 Helping People</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section class="projects" id="projects">
+    <div class="container">
+
+        <div class="reveal">
+            <div class="section-label">04 / My work</div>
+            <h2 class="section-title">Little things I've <span class="accent">created.</span></h2>
+            <p class="section-description">
+                A place for my creative projects, designs,
+                and future accomplishments.
+            </p>
+        </div>
+
+        <div class="project-placeholder reveal">
+            <div class="icon">🌸</div>
+            <h3>Something beautiful is in progress.</h3>
+            <p>
+                My projects will be showcased here as I continue
+                learning, creating, and exploring new ideas.
+                <br>
+                Stay tuned for updates!
+            </p>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+    <div class="container">
+        <div class="contact-box reveal">
+
+            <div class="section-label">05 / Let's connect</div>
+            <h2 class="section-title">Every journey starts <span class="accent">somewhere.</span></h2>
+
+            <p class="section-description">
+                Thank you for taking the time to explore my little
+                corner of the internet. Here's to learning,
+                growing, and making beautiful memories along the way!
+            </p>
+
+            <a href="https://github.com/ZekiahDV"
+               target="_blank"
+               rel="noopener noreferrer"
+               class="btn btn-primary">
+                Visit my GitHub ↗
+            </a>
+
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    Made with <span>♡</span> by Zekiah Anne C. De Velez
+    <br><br>
+    © 2026 · All rights reserved.
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+
+menuBtn.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+    menuBtn.textContent = navLinks.classList.contains('active') ? '✕' : '☰';
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+        menuBtn.textContent = '☰';
+    });
+});
+
+// SCROLL REVEAL ANIMATION
+
+const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('show');
+            observer.unobserve(entry.target);
+        }
+    });
+}, {
+    threshold: 0.12
+});
+
+document.querySelectorAll('.reveal').forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
+</body>
+</html>
